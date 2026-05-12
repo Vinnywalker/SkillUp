@@ -1,0 +1,53 @@
+.sidebar{
+  position:fixed;
+  top:60px;
+  left:-200px;
+
+  width:200px;
+  height:100vh;
+
+  background:#2a2b2d;
+  color:white;
+
+  padding:20px;
+
+  transition:0.3s;
+}
+
+.sidebar.open{
+  left:0;
+}
+
+.sidebar ul{
+  list-style:none;
+  margin-top:20px;
+}
+
+.sidebar li{
+  display:flex;
+  align-items:center;
+  gap:10px;
+
+  padding:12px;
+  border-radius:6px;
+
+  cursor:pointer;
+}
+
+.sidebar li:hover{
+  background:#eb8369;
+}
+
+.sidebar li svg{
+  color:#f85e38;
+}
+
+.sidebar a{
+  display:flex;
+  align-items:center;
+  gap:10px;
+
+  text-decoration:none;
+  color:white;
+  width:100%;
+}

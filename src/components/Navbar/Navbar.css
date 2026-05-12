@@ -1,0 +1,60 @@
+.navbar{
+  height: 60px;
+  background: #2d2e31;
+  color: white;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 25px;
+
+  position: fixed;   /* 🔥 ESSENCIAL */
+  top: 0;
+  left: 0;
+  right: 0;
+
+  z-index: 1000;     /* garante que fique acima de tudo */
+   box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.nav-left{
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+.logo{
+  font-size:20px;
+  font-weight:600;
+}
+
+.menu-btn{
+  font-size:22px;
+  background:none;
+  border:none;
+  color:#f94113;
+  cursor:pointer;
+}
+
+.logout{
+  display:flex;
+  align-items:center;
+  gap:8px;
+
+  background:#f94113; /* cor principal */
+  border:none;
+  padding:8px 14px;
+  border-radius:6px;
+
+  color:white;
+  cursor:pointer;
+
+  transition:all 0.2s ease;
+}
+
+.logout:hover{
+  background:#d7370f; /* versão mais escura */
+  transform:translateY(-2px);
+  box-shadow:0 4px 12px rgba(0,0,0,0.2);
+}

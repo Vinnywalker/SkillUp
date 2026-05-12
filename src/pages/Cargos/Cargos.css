@@ -1,0 +1,349 @@
+/* ==============================
+   📄 PAGE
+============================== */
+
+.page{
+  padding: 20px 40px;
+  margin-left: 200px;
+}
+
+
+/* ==============================
+   📦 CONTAINER
+============================== */
+
+.cargos-container{
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+
+  padding: 20px;
+  background-color: rgb(79, 80, 82);
+  border-radius: 8px;
+}
+
+
+/* ==============================
+   🎯 HEADER (NOVO 🔥)
+============================== */
+
+.header{
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.header h1{
+  color: white;
+  font-size: 28px;
+  font-weight: bold;
+  margin-right: auto;
+  position: relative;
+}
+
+.header h1::after{
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  background: #f94113;
+  margin-top: 8px;
+  border-radius: 2px;
+}
+
+.header input{
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+
+  width: 220px;
+
+  transition: 0.2s;
+}
+
+.header input:focus{
+  box-shadow: 0 0 0 2px #f94113;
+}
+
+.header button{
+  background: #f94113;
+  color: white;
+
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+
+  font-weight: bold;
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.header button:hover{
+  background: #d62e0d;
+  transform: translateY(-2px);
+}
+
+.header button:active{
+  transform: scale(0.95);
+}
+
+
+/* ==============================
+   📋 GRID DE CARGOS 🔥
+============================== */
+
+.lista-cargos{
+  margin-top: 30px;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+
+  align-items: start;
+}
+
+
+/* ==============================
+   🎴 CARD DO CARGO
+============================== */
+
+.cargo-card{
+  background: white;
+  padding: 18px;
+  border-radius: 12px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+
+  border-top: 5px solid #f94113;
+}
+
+.cargo-card:hover{
+  transform: translateY(-5px) scale(1.02);
+}
+
+/* selecionado */
+.cargo-card.ativo{
+  background: #3c3a3a;
+  color: white;
+}
+
+
+/* ==============================
+   🧾 TEXTO
+============================== */
+
+.cargo-card h3{
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.cargo-card p{
+  font-size: 14px;
+}
+
+
+/* ==============================
+   🧠 DETALHES EXPANDIDOS
+============================== */
+
+.detalhes{
+  margin-top: 10px;
+  font-size: 14px;
+  opacity: 0.95;
+}
+
+/* ==============================
+   nome
+============================== */
+
+.topo{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+
+  white-space: nowrap; /* 🔥 trava tudo numa linha */
+}
+
+.colab-nome{
+  font-size: 16px;
+  font-weight: bold;
+  color: white;
+
+  background: linear-gradient(135deg, #226ec5, #1637a3);
+  padding: 5px 12px;
+  border-radius: 999px;
+
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+
+  white-space: nowrap;
+}
+
+.colab-nome.ocupado{
+  background: #16a34a;
+  color: white;
+}
+/* ==============================
+   🔘 AÇÕES
+============================== */
+
+.acoes button:nth-child(1){
+  background: #226ec5; /* editar */
+  color: white;
+}
+
+.acoes button:nth-child(1):hover{
+  background: #1637a3;
+}
+
+.acoes button:nth-child(2){
+  background: #f59e0b; /* desatribuir */
+  color: white;
+}
+
+.acoes button:nth-child(2):hover{
+  background: #d97706;
+}
+
+.acoes button:nth-child(3){
+  background: #fa0a0a; /* excluir */
+  color: white;
+}
+
+.acoes button:nth-child(3):hover{
+  background: #cc0000;
+}
+
+
+/* ==============================
+   🌑 MODAL
+============================== */
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  background: rgba(0, 0, 0, 0.6);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 9999;
+}
+
+.modal-content {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+
+  width: 320px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  border-top: 5px solid #226ec5;
+
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+.modal-content h3{
+  color: #226ec5;
+}
+
+
+/* ==============================
+   INPUTS MODAL
+============================== */
+
+.modal-content input,
+.modal-content select{
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+
+  transition: 0.2s;
+}
+
+.modal-content input:focus,
+.modal-content select:focus{
+  border-color: #f94113;
+  outline: none;
+}
+
+
+/* ==============================
+   BOTÕES MODAL
+============================== */
+
+.modal-actions{
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.modal-actions button{
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+
+  font-weight: bold;
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+/* salvar */
+.modal-actions button:first-child{
+  background: #226ec5;
+  color: white;
+}
+
+.modal-actions button:first-child:hover{
+  background: #1637a3;
+}
+
+/* cancelar */
+.modal-actions button:last-child{
+  background: #ccc;
+}
+
+.modal-actions button:last-child:hover{
+  background: #aaa;
+}
+
+.listas-cargos{
+  margin-top: 30px;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.bloco-cargos h2{
+  color: white;
+  margin-bottom: 10px;
+  border-bottom: 2px solid #f94113;
+  display: inline-block;
+}
+
+.bloco-skills {
+  background: rgba(255,255,255,0.05);
+  padding: 10px;
+  border-radius: 8px;
+  margin: 10px 0;
+}

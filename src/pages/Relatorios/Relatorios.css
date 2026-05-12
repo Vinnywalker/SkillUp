@@ -1,0 +1,95 @@
+.relatorios-container {
+  padding: 20px;
+}
+
+/* 🔽 HEADER / FILTRO */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.header select {
+  background: #2d2e31;
+  color: #fff;
+  border: 1px solid #444;
+  padding: 8px 12px;
+  border-radius: 8px;
+  outline: none;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.header select:hover {
+  border-color: #666;
+}
+
+/* 🔽 FILTRO POR PERÍODO */
+.filtro-periodo {
+  display: flex;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.filtro-periodo input {
+  background: #2d2e31;
+  color: #fff;
+  border: 1px solid #444;
+  padding: 8px 10px;
+  border-radius: 8px;
+  outline: none;
+  transition: 0.2s;
+}
+
+.filtro-periodo input:focus {
+  border-color: #888;
+}
+
+/* 🔽 LISTA */
+.lista-logs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* 🔽 CARD */
+.log-card {
+  background: #2d2e31;
+  padding: 12px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  transition: 0.2s;
+}
+
+.log-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+}
+
+/* 🔽 TOPO DO LOG */
+.log-topo {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 5px;
+}
+
+.tipo {
+  font-weight: bold;
+}
+
+.data {
+  font-size: 12px;
+  color: #aaa;
+}
+
+/* 🔽 DESCRIÇÃO */
+.descricao {
+  color: #eaeaea;
+}
+
+/* 🔽 VAZIO */
+.vazio {
+  text-align: center;
+  color: #aaa;
+}

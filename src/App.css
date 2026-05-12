@@ -36,3 +36,23 @@
     transform: rotate(360deg);
   }
 }
+
+.body{
+  background-color: black;
+}
+
+.overlay{                    /* deixa a tela escura no uso da sidebar */
+  position: fixed;
+  top: 60px;
+  left: 0;              /* 🔥 volta pra 0 */
+  width: 100%;          /* 🔥 ocupa tudo */
+  height: calc(100vh - 60px);
+
+  background: rgba(0,0,0,0.4);
+
+  z-index: 10;
+}
+
+.sidebar{
+  z-index: 20;
+}

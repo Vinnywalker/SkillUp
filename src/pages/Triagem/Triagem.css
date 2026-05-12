@@ -1,0 +1,172 @@
+.triagem-container{
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.triagem-topo{
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 30px;
+}
+
+.triagem-topo h1{
+  color: white;
+  font-size: 28px;
+  font-weight: 700;
+  margin-top: 50px;
+}
+
+.triagem-topo h1::after{
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  background: #f94113;
+  margin-top: 8px;
+  border-radius: 2px;
+}
+
+.triagem-topo span{
+  color: #a9adb8;
+}
+
+.triagem-grid{
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(340px, 1fr));
+
+  gap: 20px;
+}
+
+.candidato-card{
+
+  background: #2d2e31;
+
+  border-radius: 20px;
+
+  padding: 24px;
+
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+.card-topo{
+
+  display: flex;
+  justify-content: space-between;
+
+  margin-bottom: 25px;
+}
+
+.card-topo h2{
+  color: white;
+  margin-bottom: 6px;
+}
+
+.card-topo span{
+  color: #a9adb8;
+  font-size: 14px;
+}
+
+.status{
+
+  background: rgba(249,65,19,0.12);
+
+  color: #ff8a65;
+
+  padding: 8px 12px;
+
+  border-radius: 999px;
+
+  font-size: 13px;
+}
+
+.skills-bloco{
+  margin-bottom: 22px;
+}
+
+.skills-bloco h3{
+
+  color: #f94113;
+
+  margin-bottom: 12px;
+}
+
+.tags{
+
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 10px;
+}
+
+.tags span{
+
+  background: rgba(255,255,255,0.05);
+
+  color: white;
+
+  padding: 8px 12px;
+
+  border-radius: 999px;
+
+  font-size: 13px;
+}
+
+.acoes{
+
+  display: flex;
+
+  gap: 12px;
+
+  margin-top: 20px;
+}
+
+.aprovar,
+.rejeitar{
+
+  flex: 1;
+
+  border: none;
+
+  padding: 12px;
+
+  border-radius: 12px;
+
+  color: white;
+
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.aprovar{
+  background: #2e7d32;
+}
+
+.rejeitar{
+  background: #c62828;
+}
+
+.vazio{
+
+  background: #2d2e31;
+
+  padding: 40px;
+
+  border-radius: 20px;
+
+  text-align: center;
+}
+
+.vazio h2{
+  color: white;
+}
+
+.vazio p{
+  color: #a9adb8;
+}

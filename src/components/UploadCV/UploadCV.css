@@ -1,0 +1,230 @@
+.upload-box{
+
+  margin-top: 30px;
+
+  background: #2d2e31;
+
+  border: 2px dashed rgba(255,255,255,0.08);
+
+  border-radius: 20px;
+
+  padding: 45px;
+
+  transition: 0.25s ease;
+}
+
+.upload-box:hover{
+  border-color: rgba(249,65,19,0.4);
+}
+
+.upload-label{
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  text-align: center;
+
+  cursor: pointer;
+}
+
+.upload-icon{
+
+  font-size: 60px;
+
+  color: #f94113;
+
+  margin-bottom: 20px;
+}
+
+.upload-label h3{
+  color: white;
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.upload-label p{
+  color: #a9adb8;
+}
+
+.arquivo-nome{
+
+  margin-top: 18px;
+
+  color: #ff8a65;
+
+  font-size: 14px;
+}
+
+
+/* ==============================
+   MODAL
+============================== */
+
+.modal-overlay{
+
+  position: fixed;
+  inset: 0;
+
+  background: rgba(0,0,0,0.7);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 999;
+}
+
+.modal-cv{
+
+  width: 90%;
+  max-width: 700px;
+
+  background: #2d2e31;
+
+  border-radius: 22px;
+
+  padding: 35px;
+
+  position: relative;
+
+  animation: aparecer 0.25s ease;
+}
+
+.modal-cv h2{
+  color: white;
+  margin-bottom: 30px;
+}
+
+.skills-section{
+  margin-bottom: 30px;
+}
+
+.skills-section h3{
+  color: #f94113;
+  margin-bottom: 15px;
+}
+
+.tags{
+
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 12px;
+}
+
+.tags span{
+
+  background: rgba(249,65,19,0.12);
+
+  color: #ff8a65;
+
+  padding: 10px 14px;
+
+  border-radius: 999px;
+
+  font-size: 14px;
+}
+
+.fechar-modal{
+
+  position: absolute;
+
+  top: 18px;
+  right: 18px;
+
+  width: 40px;
+  height: 40px;
+
+  border: none;
+
+  border-radius: 50%;
+
+  background: rgba(255,255,255,0.05);
+
+  color: white;
+
+  cursor: pointer;
+
+  font-size: 18px;
+}
+
+@keyframes aparecer{
+
+  from{
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to{
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ==============================
+   INFORMAÇÕES DO CANDIDATO
+============================== */
+
+.candidato-label{
+  color: white;
+  font-size: 14px;
+  opacity: 0.8;
+
+  margin-bottom: 6px;
+}
+
+.candidato-nome{
+  color: white;
+
+  font-size: 20px;
+  font-weight: 600;
+
+  margin-bottom: 10px;
+}
+
+.candidato-status{
+  color: white;
+
+  font-size: 14px;
+
+  opacity: 0.85;
+}
+
+/* ==============================
+   📄 BLOCO RESULTADO
+============================== */
+
+.resultado-bloco{
+  margin-bottom: 25px;
+}
+
+.resultado-bloco h3{
+  color: white;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.resultado-bloco p{
+  color: white;
+  line-height: 1.7;
+}
+
+
+/* ==============================
+   ✅ STATUS TRIAGEM
+============================== */
+
+.status-triagem{
+
+  margin-top: 30px;
+
+  padding-top: 20px;
+
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.status-triagem span{
+  color: white;
+  font-size: 14px;
+}
