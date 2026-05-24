@@ -1,0 +1,53 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Usuario {
+  id        Int      @id @default(autoincrement())
+  nome      String
+  usuario   String   @unique
+  senhaHash String
+  role      String   @default("admin")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Cargo {
+  id           Int            @id @default(autoincrement())
+  nome         String         @unique
+  escolaridade String?
+  hardskills   Json           @default("[]")
+  softskills   Json           @default("[]")
+  colaborador  Colaborador?
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+}
+
+model Colaborador {
+  id         Int      @id @default(autoincrement())
+  nome       String
+  empresaId  String   @unique
+  cargoId    Int?     @unique
+  cargo      Cargo?   @relation(fields: [cargoId], references: [id], onDelete: SetNull)
+  hardskills Json     @default("[]")
+  softskills Json     @default("[]")
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Log {
+  id        Int      @id @default(autoincrement())
+  acao      String
+  detalhes  String?
+  tipo      String   @default("info")
+  createdAt DateTime @default(now())
+}
