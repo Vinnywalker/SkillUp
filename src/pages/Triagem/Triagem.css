@@ -72,17 +72,20 @@
   font-size: 14px;
 }
 
-.status{
+.status {
+    background: rgba(249, 65, 19, 0.12);
+    color: #ff8a65;
 
-  background: rgba(249,65,19,0.12);
+    padding: 8px 12px;
+    border-radius: 999px;
+    font-size: 13px;
 
-  color: #ff8a65;
+    width: fit-content;
+    height: fit-content;
 
-  padding: 8px 12px;
-
-  border-radius: 999px;
-
-  font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .skills-bloco{

@@ -47,7 +47,7 @@ function Triagem({
 
         <div className="triagem-topo">
 
-          <h1>Triagem IA</h1>
+          <h1>Análise de Currículos</h1>
 
           <span>
             {analises.length} análises pendentes

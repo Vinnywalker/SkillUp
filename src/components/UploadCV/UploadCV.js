@@ -63,7 +63,7 @@ function UploadCV({
         data:
           new Date().toLocaleString("pt-BR"),
 
-        status: "pendente"
+        status: "Pendente"
       }
 
       console.log("📦 NOVA ANALISE:", novaAnalise)
@@ -212,7 +212,7 @@ function UploadCV({
   </h3>
 
   <p className="candidato-status">
-    Salvo automaticamente na Triagem
+    Salvo automaticamente na Análise
   </p>
 
 </div>
@@ -307,7 +307,7 @@ function UploadCV({
 
               <span>
                 ✅ Salvo automaticamente
-                na Triagem
+                na Análise
               </span>
 
             </div>

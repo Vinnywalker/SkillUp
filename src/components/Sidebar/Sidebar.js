@@ -18,7 +18,7 @@ function Sidebar({ isOpen }) {
 
          <li>
         <Link to="/triagem">
-         <FiDatabase/> Triagem IA
+         <FiDatabase/> Análise de Currículos
         </Link>
         </li>
         <li>
