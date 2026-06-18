@@ -69,50 +69,140 @@ def extrair_texto_pdf(arquivo):
 # 👤 EXTRAIR NOME
 # ==============================
 
+# ==============================
+# 👤 EXTRAIR NOME
+# ==============================
+
 def extrair_nome(texto):
 
-    linhas = texto.split("\n")
+    linhas = [
+        linha.strip()
+        for linha in texto.split("\n")
+        if linha.strip()
+    ]
 
+
+    # 1) procura padrão "Nome:"
     for linha in linhas:
 
-        linha = linha.strip()
+        if linha.lower().startswith("nome"):
 
-        # ignora linhas vazias
-        if not linha:
-            continue
+            partes = linha.split(":")
 
-        # ignora emails
-        if "@" in linha:
-            continue
+            if len(partes) > 1:
+                nome = partes[1].strip()
 
-        # ignora telefone
-        if re.search(r"\d{4,}", linha):
-            continue
+                if len(nome.split()) >= 2:
+                    return nome
 
-        # ignora títulos comuns
-        palavras_proibidas = [
+
+
+    # 2) pega primeira linha com cara de nome
+    for linha in linhas[:10]:
+
+        # ignora informações comuns
+        ignorar = [
             "curriculo",
             "currículo",
-            "telefone",
+            "resumo",
+            "objetivo",
+            "experiência",
+            "experiencia",
+            "formação",
+            "formacao",
+            "habilidades",
+            "skills",
+            "perfil",
             "email",
+            "telefone",
             "linkedin",
             "github"
         ]
 
+
         if any(
             palavra in linha.lower()
-            for palavra in palavras_proibidas
+            for palavra in ignorar
         ):
             continue
 
-        # possível nome
+
+        # ignora frases grandes
+        palavras = linha.split()
+
+
         if (
-            len(linha.split()) >= 2
-            and len(linha) <= 40
+            2 <= len(palavras) <= 5
+            and len(linha) <= 50
         ):
-            return linha
+
+            # evita frases
+            if not linha.endswith("."):
+
+                return linha
+
+
 
     return "Não identificado"
+
+
+
+def validar_nome(texto):
+
+    bloqueados = [
+        "curriculo",
+        "currículo",
+        "skillup",
+        "resumo",
+        "profissional",
+        "objetivo",
+        "experiência",
+        "experiencia",
+        "formação",
+        "formacao",
+        "hard skills",
+        "soft skills",
+        "busco",
+        "aprender",
+        "trabalhar",
+        "desenvolver",
+        "conhecimento"
+    ]
+
+
+    texto_lower = texto.lower()
+
+
+    if any(
+        palavra in texto_lower
+        for palavra in bloqueados
+    ):
+        return False
+
+
+    if "@" in texto:
+        return False
+
+
+    if re.search(r"\d", texto):
+        return False
+
+
+    palavras = texto.split()
+
+
+    # nome humano normalmente:
+    # Vinicius Fernandes Betti
+    if len(palavras) < 2 or len(palavras) > 4:
+        return False
+
+
+    # evita frases gigantes
+    if len(texto) > 45:
+        return False
+
+
+    return True
 
 
 # ==============================
@@ -149,6 +239,9 @@ def detectar_skills(texto):
 # ==============================
 
 def gerar_resumo(nome, hard, soft):
+
+    if nome == "Não identificado":
+        nome = "O candidato"
 
     resumo = f"{nome} possui "
 
