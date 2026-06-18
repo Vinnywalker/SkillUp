@@ -264,40 +264,224 @@ if (cargoAntigo && cargoAntigo.id !== novoCargo.id) {
           </button>
         </div>
 
-        <div className="lista-colaboradores">
-          {filtrados.map(col => (
-            <div
-              key={col.id}
-              className={`colab-card ${selecionado === col.id ? "ativo" : ""}`}
-              onClick={() =>
-                setSelecionado(selecionado === col.id ? null : col.id)
-              }
-            >
-              <div className="topo">
-                <h3>{col.nome}</h3>
-                <span>{col.cargo?.nome || "Sem cargo"}</span>
+        <div className="listas-colaboradores">
+
+
+  {/* ==========================
+      COM CARGO
+  ========================== */}
+
+  <div className="bloco-colaboradores">
+
+    <h2>
+      Com Cargo
+    </h2>
+
+
+    <div className="lista-colaboradores">
+
+      {filtrados
+        .filter(col => col.cargo)
+        .map(col => (
+
+        <div
+          key={col.id}
+          className={`colab-card ${selecionado === col.id ? "ativo" : ""}`}
+          onClick={() =>
+            setSelecionado(
+              selecionado === col.id ? null : col.id
+            )
+          }
+        >
+
+
+          <div className="topo">
+
+            <h3>
+              {col.nome}
+            </h3>
+
+
+            <span className="colab-nome ocupado">
+              {col.cargo.nome}
+            </span>
+
+          </div>
+
+
+          {selecionado === col.id && (
+
+            <div className="detalhes">
+
+              <p>
+                <strong>Cargo:</strong>{" "}
+                {col.cargo.nome}
+              </p>
+
+
+              <p>
+                <strong>Hardskills:</strong>{" "}
+                {(col.hardskills || []).join(", ") || "Nenhuma"}
+              </p>
+
+
+              <p>
+                <strong>Softskills:</strong>{" "}
+                {(col.softskills || []).join(", ") || "Nenhuma"}
+              </p>
+
+
+              <div className="acoes">
+
+                <button
+                  onClick={(e)=>{
+                    e.stopPropagation()
+                    editarColaborador()
+                  }}
+                >
+                  Editar
+                </button>
+
+
+                <button
+                  onClick={(e)=>{
+                    e.stopPropagation()
+                    excluirColaborador()
+                  }}
+                >
+                  Excluir
+                </button>
+
               </div>
 
-              {selecionado === col.id && (
-                <div className="detalhes">
-                  <p><strong>ID:</strong> {col.empresaId}</p>
-                  <p><strong>Hardskills:</strong> {(col.hardskills || []).join(", ") || "Nenhuma"}</p>
-                  <p><strong>Softskills:</strong> {(col.softskills || []).join(", ") || "Nenhuma"}</p>
 
-                  <div className="acoes">
-                    <button onClick={(e) => { e.stopPropagation(); editarColaborador() }}>
-                      Editar
-                    </button>
-
-                    <button onClick={(e) => { e.stopPropagation(); excluirColaborador() }}>
-                      Excluir
-                    </button>
-                  </div>
-                </div>
-              )}
             </div>
-          ))}
+
+          )}
+
+
         </div>
+
+      ))}
+
+    </div>
+
+  </div>
+
+
+
+  {/* ==========================
+      SEM CARGO
+  ========================== */}
+
+
+  <div className="bloco-colaboradores">
+
+    <h2>
+      Sem Cargo
+    </h2>
+
+
+    <div className="lista-colaboradores">
+
+
+      {filtrados
+        .filter(col => !col.cargo)
+        .map(col => (
+
+        <div
+          key={col.id}
+          className={`colab-card ${selecionado === col.id ? "ativo" : ""}`}
+          onClick={() =>
+            setSelecionado(
+              selecionado === col.id ? null : col.id
+            )
+          }
+        >
+
+
+          <div className="topo">
+
+            <h3>
+              {col.nome}
+            </h3>
+
+
+            <span className="colab-nome">
+              Sem cargo
+            </span>
+
+
+          </div>
+
+
+
+          {selecionado === col.id && (
+
+            <div className="detalhes">
+
+
+              <p>
+                <strong>ID:</strong>{" "}
+                {col.empresaId}
+              </p>
+
+
+              <p>
+                <strong>Hardskills:</strong>{" "}
+                {(col.hardskills || []).join(", ") || "Nenhuma"}
+              </p>
+
+
+              <p>
+                <strong>Softskills:</strong>{" "}
+                {(col.softskills || []).join(", ") || "Nenhuma"}
+              </p>
+
+
+
+              <div className="acoes">
+
+                <button
+                  onClick={(e)=>{
+                    e.stopPropagation()
+                    editarColaborador()
+                  }}
+                >
+                  Editar
+                </button>
+
+
+                <button
+                  onClick={(e)=>{
+                    e.stopPropagation()
+                    excluirColaborador()
+                  }}
+                >
+                  Excluir
+                </button>
+
+
+              </div>
+
+
+            </div>
+
+          )}
+
+
+        </div>
+
+      ))}
+
+
+    </div>
+
+
+  </div>
+
+
+</div>
 
         {/* modal permanece igual */}
         {mostrarForm && (

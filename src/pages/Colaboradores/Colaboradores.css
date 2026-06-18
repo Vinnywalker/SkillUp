@@ -4,7 +4,7 @@
 
 .page{
   padding: 20px 40px;
-  margin-left: 200px;  /* espaço pro sidebar */
+  margin-left: 200px;
 }
 
 
@@ -19,7 +19,6 @@
 
   padding: 20px;
 
-  /* fundo escuro da área principal */
   background-color: rgb(79, 80, 82);
 
   border-radius: 8px;
@@ -38,7 +37,6 @@
   position: relative;
 }
 
-/* barrinha decorativa abaixo do título */
 .colab-container h1::after{
   content: "";
   display: block;
@@ -68,7 +66,6 @@
   transition: 0.3s;
 }
 
-/* leve animação ao passar mouse */
 .card:hover{
   transform: translateY(-5px) scale(1.02);
 }
@@ -79,15 +76,15 @@
 ============================== */
 
 .card.add{
-  border-top: 5px solid #226ec5; /* azul */
+  border-top: 5px solid #226ec5;
 }
 
 .card.delete{
-  border-top: 5px solid #fa0a0a; /* vermelho */
+  border-top: 5px solid #fa0a0a;
 }
 
 .card.search{
-  border-top: 5px solid #ecd551; /* amarelo */
+  border-top: 5px solid #ecd551;
 }
 
 
@@ -104,7 +101,6 @@
   gap: 8px;
 }
 
-/* linha lateral colorida */
 .card.add h3::before,
 .card.delete h3::before,
 .card.search h3::before{
@@ -137,7 +133,6 @@
   transition: 0.2s;
 }
 
-/* foco bonito */
 .card input:focus,
 .card select:focus{
   border-color: #f94113;
@@ -185,17 +180,87 @@
 
 
 /* ==============================
-   📋 GRID DE COLABORADORES
+   🔝 HEADER (busca + botão novo)
 ============================== */
 
-.lista-colaboradores{
+.header{
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  margin-bottom: 20px;
+}
+
+.header input{
+  flex: 1;
+
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+
+  font-size: 14px;
+
+  transition: 0.25s;
+}
+
+.header input:focus{
+  border-color: #226ec5;
+  box-shadow: 0 0 8px rgba(34,110,197,0.4);
+  outline: none;
+}
+
+.header button{
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: none;
+
+  background: #226ec5 !important;
+  color: white !important;
+
+  font-weight: bold;
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.header button:hover{
+  background: #1637a3 !important;
+  transform: translateY(-2px);
+}
+
+.header button:active{
+  transform: scale(0.96);
+}
+
+
+/* ==============================
+   📋 LISTAS COLABORADORES
+============================== */
+
+.listas-colaboradores{
   margin-top: 30px;
 
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: 1fr 1fr;
   gap: 20px;
+}
 
-  align-items: start; /* 🔥 ESSENCIAL */
+.bloco-colaboradores h2{
+  color: white;
+  margin-bottom: 10px;
+  border-bottom: 2px solid #f94113;
+  display: inline-block;
+}
+
+/* 🔥 CHAVE DA CORREÇÃO:
+   grid coluna única igual ao bloco-cargos,
+   sem minmax que criava múltiplas colunas internas */
+.bloco-colaboradores .lista-colaboradores{
+  margin-top: 20px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
 
@@ -216,7 +281,6 @@
 
   transition: 0.3s;
 
-  /* padrão visual */
   border-top: 5px solid #f94113;
 }
 
@@ -224,7 +288,6 @@
   transform: translateY(-5px) scale(1.02);
 }
 
-/* selecionado */
 .colab-card.ativo{
   background: #3c3a3a;
   color: white;
@@ -249,7 +312,7 @@
    🧠 DETALHES EXPANDIDOS
 ============================== */
 
-.detalhes {
+.detalhes{
   margin-top: 10px;
   font-size: 14px;
   opacity: 0.9;
@@ -258,26 +321,94 @@
 .topo{
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
-
+  align-items: center;
   gap: 10px;
 
-  flex-wrap: wrap;
+  white-space: nowrap;
 }
 
 
 /* ==============================
-   🌑 MODAL OVERLAY (fundo escuro)
+   🏷️ BADGE NOME/CARGO
 ============================== */
 
-.modal-overlay {
+.colab-nome{
+  font-size: 16px;
+  font-weight: bold;
+  color: white;
+
+  background: linear-gradient(135deg, #226ec5, #1637a3);
+  padding: 5px 12px;
+  border-radius: 999px;
+
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+
+  white-space: nowrap;
+}
+
+.colab-nome.ocupado{
+  background: #16a34a;
+  color: white;
+}
+
+
+/* ==============================
+   🔘 AÇÕES
+============================== */
+
+.acoes{
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.acoes button{
+  flex: 1;
+  padding: 8px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+
+  transition: all 0.2s ease;
+}
+
+.acoes button:first-child{
+  background: #226ec5;
+  color: white;
+}
+
+.acoes button:first-child:hover{
+  background: #1637a3;
+  transform: translateY(-2px);
+}
+
+.acoes button:last-child{
+  background: #fa0a0a;
+  color: white;
+}
+
+.acoes button:last-child:hover{
+  background: #cc0000;
+  transform: translateY(-2px);
+}
+
+.acoes button:active{
+  transform: scale(0.95);
+}
+
+
+/* ==============================
+   🌑 MODAL OVERLAY
+============================== */
+
+.modal-overlay{
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
 
-  /* escurece o fundo */
   background: rgba(0, 0, 0, 0.6);
 
   display: flex;
@@ -289,12 +420,10 @@
 
 
 /* ==============================
-   📦 MODAL CONTENT (FORMULÁRIO)
+   📦 MODAL CONTENT
 ============================== */
 
-.modal-content {
-
-  /* 🔥 AGORA IGUAL AOS CARDS */
+.modal-content{
   background: white;
   padding: 25px;
   border-radius: 12px;
@@ -305,33 +434,53 @@
   flex-direction: column;
   gap: 12px;
 
-  /* borda azul no topo */
   border-top: 5px solid #226ec5;
 
   box-shadow: 0 8px 25px rgba(0,0,0,0.3);
 }
 
-/* título do modal */
 .modal-content h3{
   color: #226ec5;
 }
 
+.modal-content input,
+.modal-content select{
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+
+  transition: 0.2s;
+}
+
+.modal-content input:focus,
+.modal-content select:focus{
+  border-color: #f94113;
+  outline: none;
+}
+
 
 /* ==============================
-   🔘 BOTÕES DO MODAL
+   🔘 BOTÕES MODAL
 ============================== */
 
-.modal-actions {
+.modal-actions{
   display: flex;
   gap: 10px;
   margin-top: 10px;
 }
 
-.modal-actions button {
+.modal-actions button{
   flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+
+  font-weight: bold;
+  cursor: pointer;
+
+  transition: 0.2s;
 }
 
-/* botão salvar */
 .modal-actions button:first-child{
   background: #226ec5;
   color: white;
@@ -341,7 +490,6 @@
   background: #1637a3;
 }
 
-/* botão cancelar */
 .modal-actions button:last-child{
   background: #ccc;
 }
@@ -350,165 +498,16 @@
   background: #aaa;
 }
 
-.acoes{
-  display: flex;
-  gap: 10px;
-  margin-top: 10px;
-}
-
-.acoes{
-  display: flex;
-  gap: 10px;
-  margin-top: 10px;
-}
-
-.acoes button{
-  flex: 1;
-  padding: 8px;
-  border-radius: 6px;
-  border: none;
-  cursor: pointer;
-  font-weight: bold;
-
-  transition: all 0.2s ease; /* 🔥 suaviza tudo */
-}
-
-/* ✏️ EDITAR */
-.acoes button:first-child{
-  background: #226ec5;
-  color: white;
-}
-
-.acoes button:first-child:hover{
-  background: #1637a3; /* mais escuro */
-  transform: translateY(-2px); /* leve subida */
-}
-
-/* ❌ EXCLUIR */
-.acoes button:last-child{
-  background: #fa0a0a;
-  color: white;
-}
-
-.acoes button:last-child:hover{
-  background: #cc0000; /* mais escuro */
-  transform: translateY(-2px);
-}
-
-/* 🖱️ clique (feedback tátil) */
-.acoes button:active{
-  transform: scale(0.95);
-}
-
-.acoes{
-  display: flex;
-  gap: 10px;
-  margin-top: 10px;
-}
-
-.acoes button{
-  flex: 1;
-  padding: 8px;
-  border-radius: 6px;
-  border: none;
-  cursor: pointer;
-  font-weight: bold;
-
-  transition: all 0.2s ease; /* 🔥 suaviza tudo */
-}
-
-/* ✏️ EDITAR */
-.acoes button:first-child{
-  background: #226ec5;
-  color: white;
-}
-
-.acoes button:first-child:hover{
-  background: #1637a3; /* mais escuro */
-  transform: translateY(-2px); /* leve subida */
-}
-
-/* ❌ EXCLUIR */
-.acoes button:last-child{
-  background: #fa0a0a;
-  color: white;
-}
-
-.acoes button:last-child:hover{
-  background: #cc0000; /* mais escuro */
-  transform: translateY(-2px);
-}
-
-/* 🖱️ clique (feedback tátil) */
-.acoes button:active{
-  transform: scale(0.95);
-}
 
 /* ==============================
-   🔝 HEADER (busca + botão novo)
+   SELECT CUSTOM
 ============================== */
 
-.header{
-  display: flex;
-  align-items: center;
-  gap: 15px;
-
-  margin-bottom: 20px;
-}
-
-/* faz o input ocupar espaço */
-.header input{
-  flex: 1;
-
-  padding: 10px 14px;
-  border-radius: 10px;
-  border: 1px solid #ccc;
-
-  font-size: 14px;
-
-  transition: 0.25s;
-}
-
-/* foco bonito */
-.header input:focus{
-  border-color: #226ec5;
-  box-shadow: 0 0 8px rgba(34,110,197,0.4);
-  outline: none;
-}
-
-/* botão novo */
-.header button{
-  padding: 10px 18px;
-  border-radius: 10px;
-  border: none;
-
-  background: #226ec5 !important;
-  color: white !important;
-
-  font-weight: bold;
-  cursor: pointer;
-
-  transition: 0.2s;
-}
-
-/* hover */
-.header button:hover{
-  background: #1637a3 !important;
-  transform: translateY(-2px);
-}
-
-/* clique */
-.header button:active{
-  transform: scale(0.96);
-}
-
-/* container do select custom */
-.select-custom {
+.select-custom{
   position: relative;
 }
 
-/* caixa principal (igual input/select) */
-.select-box {
+.select-box{
   padding: 10px;
   border-radius: 8px;
   border: 1px solid #ccc;
@@ -516,8 +515,7 @@
   cursor: pointer;
 }
 
-/* dropdown */
-.select-dropdown {
+.select-dropdown{
   position: absolute;
   top: 105%;
   left: 0;
@@ -535,19 +533,17 @@
   padding: 8px;
 }
 
-/* opções */
-.option {
+.option{
   padding: 8px;
   border-radius: 6px;
   cursor: pointer;
 }
 
-.option:hover {
+.option:hover{
   background: #f1f1f1;
 }
 
-/* selecionado */
-.option.ativo {
+.option.ativo{
   background: #226ec5;
   color: white;
 }
